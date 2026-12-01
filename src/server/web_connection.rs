@@ -34,7 +34,7 @@ pub struct WebConnection {
 impl WebConnection {
     ///
     /// Returns WebConnection new instance
-    pub fn new(parent: impl Into<String>, config: Config, stream: WebSocket<TcpStream>, resources: Arc<Resources>, scheduler: Scheduler) -> Self {
+    pub fn new(parent: impl AsRef<str>, config: Config, stream: WebSocket<TcpStream>, resources: Arc<Resources>, scheduler: Scheduler) -> Self {
         let dbg = Dbg::new(parent, "WebConnection");
         Self {
             config,
@@ -118,7 +118,6 @@ impl WebConnection {
                 }
             }
             log::debug!("{}.run | Exit", dbg);
-            Ok(())
         });
         match handle {
             Ok(handle) => {

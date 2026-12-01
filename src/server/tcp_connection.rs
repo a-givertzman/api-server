@@ -27,7 +27,7 @@ pub struct TcpConnection {
 impl TcpConnection {
     ///
     /// Returns TcpConnection new instance
-    pub fn new(parent: impl Into<String>, config: Config, stream: TcpStream, resources: Arc<Resources>, scheduler: Scheduler) -> Self {
+    pub fn new(parent: impl AsRef<str>, config: Config, stream: TcpStream, resources: Arc<Resources>, scheduler: Scheduler) -> Self {
         let dbg = Dbg::new(parent, "TcpConnection");
         Self {
             config,
@@ -110,7 +110,6 @@ impl TcpConnection {
                 }
             }
             log::debug!("{}.run | Exit", dbg);
-            Ok(())
         });
         match handle {
             Ok(handle) => {

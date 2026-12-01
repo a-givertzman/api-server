@@ -9,45 +9,45 @@ edition = "2024"
 # rm ./Cargo.lock &&  cargo clean && cargo update
 #
 [dependencies]
-log = "~0.4"
-env_logger = "~0.11"
+log = "^0.4"
+env_logger = "^0.11"
 #
 # date & time
-chrono = { version = "~0.4", features = ["serde"] }
+chrono = { version = "^0.4", features = ["serde"] }
 #
 #
 sal-core = { git = "https://github.com/a-givertzman/rust-sal-core.git", tag = "0.1.0" }
-sal-sync = { git = "https://github.com/a-givertzman/rust-sal-sync.git", tag = "0.3.0" }
+sal-sync = { git = "https://github.com/a-givertzman/rust-sal-sync.git", tag = "0.3.2" }
 testing = { git = "https://github.com/a-givertzman/rust-testing.git", tag = "0.1.2" }
-debugging = { git = "https://github.com/a-givertzman/rust-debuging.git", tag = "0.1.0" }
-api-tools = { git = "https://github.com/a-givertzman/rust-api-tools.git", tag = "0.2.2" }
+debugging = { git = "https://github.com/a-givertzman/rust-debuging.git", tag = "0.1.1" }
+api-tools = { git = "https://github.com/a-givertzman/rust-api-tools.git", tag = "0.2.3" }
 # api-tools = { path = "../api-tools/" }
 #
 # Database
-rusqlite = { version = "~0.37", features = ["bundled"] }
-postgres = { version = "~0.19", features = ["with-chrono-0_4", "with-serde_json-1"] }
-rust_decimal = { version = "~1.39", features = [ "tokio-pg" ] }
+rusqlite = { version = "^0.43", features = ["bundled"] }
+postgres = { version = "^0.19", features = ["with-chrono-0_4", "with-serde_json-1"] }
+rust_decimal = { version = "^1.43", features = [ "tokio-pg" ] }
 #
 # Serde
 serde_yaml = "~0.9"
 serde = { version = "~1.0", features = ["derive"] }
-serde_json = "~1.0"
-serde_with = "~3.16"
+serde_json = "^1.0"
+serde_with = "^3.25"
 #
 # Collections
-indexmap = { version = "~2.12", features = ["serde"] }
+indexmap = { version = "^2.14", features = ["serde"] }
 #
 # Collections thread safe
 dashmap = "6.1.0"
 coco = "~0.3"
 #
 # Misc
-bytes = "~1.11"
-rand = "~0.9"
+bytes = "^1.12"
+rand = "^0.10"
 #
 # Cli
-clap = { version = "~4.5", features = ["derive"] }
+clap = { version = "^4.6", features = ["derive"] }
 #
 # WebSocket
-# openssl = { version = "~0.10", features = ["vendored"] }
-tungstenite = "~0.28"
+# openssl = { version = "^0.10", features = ["vendored"] }
+tungstenite = "^0.30"

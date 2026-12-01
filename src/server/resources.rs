@@ -13,7 +13,7 @@ pub struct Resources {
 impl Resources {
     ///
     /// Returns [Resources] new instance
-    pub fn new(parent: impl Into<String>) -> Self {
+    pub fn new(parent: impl AsRef<str>) -> Self {
         Self {
             dbg: Dbg::new(parent, "Resources"),
             inner: DashMap::from_iter(

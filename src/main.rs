@@ -1,7 +1,3 @@
-#[cfg(test)]
-
-extern crate postgres;
-
 mod tests;
 mod domain;
 mod conf;
@@ -14,7 +10,7 @@ mod sql_query;
 
 use std::path::{Path, PathBuf};
 use clap::Parser;
-use debugging::session::debug_session::{DebugSession, LogLevel};
+use debugging::session::{DebugSession, LogLevel};
 use sal_core::dbg::Dbg;
 use sal_sync::thread_pool::ThreadPool;
 use crate::{conf::Config, domain::Cli, server::{TcpServer, WebServer}};
@@ -22,7 +18,7 @@ use crate::{conf::Config, domain::Cli, server::{TcpServer, WebServer}};
 fn main() {
     let dbg = Dbg::own("main");
     let cli = Cli::parse();
-    std::process::Command::new("clear").status().unwrap();
+    // std::process::Command::new("clear").status().unwrap();
     log::debug!("Starting api server...");
     let path = cli.config.map_or_else(
         || PathBuf::from("config.yaml"),        // || std::env::current_dir().unwrap().join("config.yaml"),
@@ -36,7 +32,8 @@ fn main() {
         .module("tokio_postgres", LogLevel::Info)
         .module("sal_sync::thread_pool", LogLevel::Info)
         .module("tungstenite", LogLevel::Info)
-        .init();
+        .init()
+        .unwrap();
     log::debug!("{dbg} | Log level: {:?}", conf.logging.level);
     log::debug!("{dbg} | services: {:#?}", conf.services);
     let tp = ThreadPool::new(&dbg, Some(conf.treads));
