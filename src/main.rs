@@ -22,7 +22,7 @@ use crate::{conf::Config, domain::Cli, server::{TcpServer, WebServer}};
 fn main() {
     let dbg = Dbg::own("main");
     let cli = Cli::parse();
-    std::process::Command::new("clear").status().unwrap();
+    // std::process::Command::new("clear").status().unwrap();
     log::debug!("Starting api server...");
     let path = cli.config.map_or_else(
         || PathBuf::from("config.yaml"),        // || std::env::current_dir().unwrap().join("config.yaml"),
